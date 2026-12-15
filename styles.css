@@ -11,13 +11,14 @@ body {
     background: rgb(228, 240, 246);
     border: none;
     display: flex;
-    width: 370px;
-    height: 35px;
-    font-size: 25px;
+    width: 100%;
+    height: 50px;
+    font-size: 22px;
     outline: none;
     border-radius: 8px;
     padding: 10px;
     font-weight: bold;
+    box-sizing: border-box;
 }
 
 /* Header */
@@ -39,20 +40,19 @@ body {
 /* main */
 
 .mainContent{
-    position: absolute ;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -45%);
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 15px 45px 30px 20px;
     background: white;
     border-radius: 20px;
-    margin: 20px 20px 0px 20px;
-    padding: 15px 45px 30px 20px;
+    box-sizing: border-box;
 }
 
 .mainSection{
     display: grid;
-    grid-template-columns: repeat(2, 50%);
-    grid-gap: 35px ;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 25px ;
 }
 
 
@@ -85,11 +85,10 @@ body {
 
 .btnContainer{
     display: grid;
-    grid-template-columns: repeat(2, 25%);
-    grid-gap: 10px ;
-    justify-content: space-between;
-    margin: 4px;
-    padding: 35px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 12px ;
+    margin-top: 20px;
+    padding: 0;
 }
 
 .btn {
@@ -105,16 +104,15 @@ body {
 }
 
 .btnContainer .btntip{
-    width: 170px;
-    height: 60px;
+    width: 100%;
+    height: 50px;
     background: rgb(10, 8, 98);
     font-size:  20px;
-    border-radius: 5px;
+    border-radius: 8px;
     color: white;
-    text-align: center;
-    margin-bottom: 20px;
-    margin-left: -50px;
     font-weight: bold;
+    margin: 0;
+    cursor: pointer;
 }
 
 .btnContainer .btntip:hover{
@@ -139,14 +137,14 @@ body {
     left: -170px;
 }
 .computedAmount{
-    float: left;
     background:rgb(10, 8, 98);
     border-radius: 15px;
     padding: 22px;
     color: white;
-    font-size: 22px;
-    font-weight: bold;
-    margin: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 0;
 }
 
 .computedBox{
@@ -163,22 +161,22 @@ body {
 }
 
 .computedBoxAmount{
-    position: relative;
+    font-weight: bold;
     color:rgb(23, 19, 233) ;
     font-size: 30px;
 }
 
 .resetBtn{
-    position: relative;
     width: 100%;
-    margin: 10px 0 0;
-    padding: 5px 0;
+    margin-top: auto;
+    padding: 12px;
     font-size: 20px;
     border-radius: 10px;
-    top: 140px;
+    border: none;
     text-align: center;
     background-color: rgb(23, 19, 233);
     font-weight: bold;
+    cursor: pointer;
 }
 
 .resetBtn:hover{
@@ -192,3 +190,26 @@ body {
 
 /* Media Queries */
 
+@media (max-width: 768px) {
+    .mainContent{
+        width: 95%;
+        padding: 20px;
+    }    
+    .mainSection{
+        grid-template-columns: 1fr;
+    }
+    .calculatorBox{
+        margin: 0;
+        padding: 10px;
+    }
+    .computedAmount{
+        padding: 20px;
+    }
+    .computedBoxAmount{
+        font-size: 20px;
+    }
+    .header{
+        padding-top: 25px;
+    }
+
+}
